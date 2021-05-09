@@ -1,11 +1,13 @@
 # Developer Manual
+
 Welcome to the Developer Manual of the OSCHub.
 
-Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club (the Maintainers), Developers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
+Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club, the Maintainers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
 
 Please enjoy developing this project further!
 
 ## Setting up the Local Environment
+
 Before you work on developing this project, we would like to help you out with setting up the Local Environment so that you can run the project with ease.
 
 Let us start with setting up your Local environment.
@@ -16,13 +18,89 @@ Let us start with setting up your Local environment.
 
 Once your cloning is successful, please navigate to the oschub folder.
 
-- Before going further, you will need a `.env` file (something like a developer key file) which can be obtained by requesting the maintainers or developers of this project that is if you want to contribute to this present project. But if you want to develop this project for personal or other use then we suggest you to make an `.env` file by referring the [`.env.example`](https://github.com/Open-Source-Community-VIT-AP/oschub/blob/f8e4bddafaa4c987c430c4c35f800036e7b0eaf8/.env.example). You will need a Google Cloud Platform account, PostgreSQL database and a Google Account if you are making a environment key file on your own, further information about the `.env` file will be updated soon.
+- Before going further, you will need a `.env` file (something like a developer key file) which can be obtained by requesting the maintainers, if you want to contribute to this project for **OSC-VITAP**. 
+
+
+  And if you want to develop this project for personal or other use then we suggest you to make an `.env` file by referring the [`.env.example`](https://github.com/Open-Source-Community-VIT-AP/oschub/blob/f8e4bddafaa4c987c430c4c35f800036e7b0eaf8/.env.example). You will need a Google Cloud Platform account, PostgreSQL database and a Google Account if you are making a environment key file on your own, further information about the `.env` file will be updated soon.
 
 **Make sure that the file name is **`.env`**.**
 
 Now we need to install dependencies or packages that are necessary to run this project, onto your machine.
 
 ### Dependencies
+
+- To work on this project you will need python 3.x.x, and if you don’t have python installed on your personal computer then checkout the [python installation](https://realpython.com/installing-python/).
+
+* Next, open your preferred terminal and navigate to the directory where your oschub project is located.
+
+  Following are some tips on navigating through files using your terminal. 
+
+  * Mac users, please refer this [link](https://www.macworld.com/article/221277/master-the-command-line-navigating-files-and-folders.html).
+  * Linux / Ubuntu users, please refer this [link](https://www.digitalocean.com/community/tutorials/basic-linux-navigation-and-file-management).
+  * Windows users, please refer this [link](https://www.digitalcitizen.life/command-prompt-how-use-basic-commands/).
+
+* We suggest you to make a python virtual environment next, as it gets easy to manage the installed packages without affecting your global python environment. Follow [venv - Python Documentation](https://docs.python.org/3/library/venv.html) to set up your own virtual environment for this project. Once done with the setup, please make sure to **activate** your python virtual environment.
+
+* Now to install the packages run: `python -m pip install -r requirements.txt` this command on your terminal. 
+
+  To know more about this process, you can refer: [Installing python packages using requirements.txt (https://pip.pypa.io/en/stable/user_guide/#requirements-files).
+
+  
+
+  We are finally done with setting up the Dependencies. 
+
 ### Migrations
+
+Migrations are used to apply the changes we made on the [Django Models](https://docs.djangoproject.com/en/3.2/topics/db/models/) to the Database Schema. In simple terms, the database is not yet made or updated on your machine and without the Database you cannot proceed. So, to continue we need you to make or update the database. To know more about Migrations, checkout [Django Migrations](https://docs.djangoproject.com/en/3.2/topics/migrations/#module-django.db.migrations). 
+
+Let’s get started with the Django Migration process…
+
+- Comment out all the scripts that use this specific table. 
+
+  ​	i.e. Comment all the lines in: 
+
+  > **\oschub\SheetMe.py**
+  >
+  > **\oschub\accounts\admin.py**
+  >
+  > **\oschub\dashboard\admin.py**
+  >
+  > **\oschub\eventreg\admin.py**
+
+- Now Run the following command on your terminal.
+
+  >  ```shell
+  > python manage.py migrate
+  >  ```
+  >
+  > this command will create/update the database and converts the changes to Database Schema.
+
+- And, Run the following command to generate a Database file.
+
+  > ```shell
+  > python manage.py makemigrations
+  > ```
+  >
+  > this command will apply the updated Schema to the Database.
+
+- Uncomment all the scripts which you had previously commented out.
+
+  ​	i.e. Uncomment all the lines in: 
+
+  > **\oschub\SheetMe.py**
+  >
+  > **\oschub\accounts\admin.py**
+  >
+  > **\oschub\dashboard\admin.py**
+  >
+  > **\oschub\eventreg\admin.py**
+
+
+
+Hurray, you have finished the boring part of the whole process. Now all you need to do is to make sure that everything is working fine and to do so, you need to run the server on your local machine. 
+
+Try opening the server on a browser to view the project. We will fill you in on more details in the following section.
+
 ## Running the server
+
 ### Access Management
