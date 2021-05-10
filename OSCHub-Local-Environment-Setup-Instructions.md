@@ -43,7 +43,7 @@ Now we need to install dependencies or packages that are necessary to run this p
 
 * Now to install the packages run: `python -m pip install -r requirements.txt` this command on your terminal. 
 
-  To know more about this process, you can refer: [Installing python packages using requirements.txt (https://pip.pypa.io/en/stable/user_guide/#requirements-files).
+  To know more about this process, you can refer: [Installing python packages using requirements.txt](https://pip.pypa.io/en/stable/user_guide/#requirements-files).
 
   
 
