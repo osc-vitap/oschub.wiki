@@ -103,4 +103,28 @@ Try opening the server on a browser to view the project. We will fill you in on 
 
 ## Running the server
 
+Long story short, Until now we configured your machine so that you can run and develop this project. The last step is to run it.
+
+- Run the following command on your command prompt or terminal
+
+  > ```shell
+  > python manage.py runserver
+  > ```
+
+- Executing this command will run a local server on your machine as host and you will be able to see a link on your terminal. The localhost URL will mostly look like this:
+
+  > ```shell
+  > http://127.0.0.1:8000/
+  > ```
+
+But it might differ for some machines. 
+
+You need to go to the link which is shown in your terminal and Kudos mate, you are done with setup now. Maybe you are thinking what next? Well, next is checking out the Admin Interface Panel and understanding how things work and why you need to know about this.
+
+By the way, if you want to stop the server then press **`Ctrl + C`** and for Mac users it should be **`Cmd + C`**.
+
 ### Access Management
+
+We have a server, data and some database in our hands but we now definitely need a place to manage all these things. And Django provides you with the Django Admin Interface panel to access and manage the databases. 
+
+More on Django Admin Interface can be found on the next page.
