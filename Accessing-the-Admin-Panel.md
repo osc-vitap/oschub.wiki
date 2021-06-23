@@ -1,6 +1,6 @@
 # Admin Panel Access
 
-As introduced previously, Django provides you with its own Admin Interface. Django admin panel is a page where only developers and admins who have access to the server can login and manage data. Firstly, you need to make an super account to access the Panel and once you are done with that, you will be able to login. The home page of the Django Admin Interface consists of all the databases and basic Create, Update, Delete operations for each and every database present there. And apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
+As introduced previously, Django provides you with its own Admin Interface. Django admin panel is a page where only developers and admins who have access to the server can login and manage data. Firstly, you need to make a super account to access the Panel and once you are done with that, you will be able to login. The home page of the Django Admin Interface consists of all the databases and some basic operations like Create, Update, Delete for  every database present there. And apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
 
 ## Setting up a superuser
 
