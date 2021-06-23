@@ -127,4 +127,4 @@ By the way, if you want to stop the server then press **`Ctrl + C`** and for Mac
 
 We have a server, data and some database in our hands but we now definitely need a place to manage all these things. And Django provides you with the Django Admin Interface panel to access and manage the databases. 
 
-More on Django Admin Interface can be found on the next page.
+Checkout Admin Panel page to know more. 
