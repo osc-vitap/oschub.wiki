@@ -103,13 +103,22 @@ Try opening the server on a browser to view the project. We will fill you in on 
 
 ## Running the server
 
-Long story short, Until now we configured your machine so that you can run and develop this project. The last step is to run it.
 
-- Run the following command on your command prompt or terminal
+Running the server is really easy and a straightforward task. 
+
+- Run the following command in your terminal which we opened in the last section…
 
   > ```shell
   > python manage.py runserver
   > ```
+  >
+  > This command will start the server, first it checks all the settings and applications added to the project and runs a local server which you can open in your browser.
+
+  Once the server starts, you will be able to see either a **URL** or some errors. 
+
+  If you face any error output then either you messed up some step before or it might be due to some other issue.
+
+  The proper fix for the error could be possible if you provide the log (you can also copy paste the error from your terminal). So, feel free to create an **Issue** in the repository (Know more about creating Issues in Github: [Mastering Issues - GitHub Guides](https://guides.github.com/features/issues/). 
 
 - Executing this command will run a local server on your machine as host and you will be able to see a link on your terminal. The localhost URL will mostly look like this:
 
@@ -117,11 +126,16 @@ Long story short, Until now we configured your machine so that you can run and d
   > http://127.0.0.1:8000/
   > ```
 
-But it might differ for some machines. 
+  But it might differ for some machines. 
 
-You need to go to the link which is shown in your terminal and Kudos mate, you are done with setup now. Maybe you are thinking what next? Well, next is checking out the Admin Interface Panel and understanding how things work and why you need to know about this.
+  Open the URL in your browser and you should be able to see the main page of the OSCHub.
+
+
 
 By the way, if you want to stop the server then press **`Ctrl + C`** and for Mac users it should be **`Cmd + C`**.
+
+
+Kudos mate, you are done with setup and now it’s your turn to start developing this project. Maybe you are thinking what next? Well, next is checking out the Admin Interface Panel and understanding how things work and why you need to know about this.
 
 ### Access Management
 
