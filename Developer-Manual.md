@@ -7,14 +7,14 @@ Welcome to the Developer Manual of the OSCHub.
 - Technical Team of the Club
 
 ## What are the topics covered ?
-1. Setting up Local Environment
-2. Files and Scripts
-3. Google Sheets and OSCHub
-4. Testing Sheets API
-5. Google OAuth Login
-6. Adding a SuperUser
-7. Attendance Calculation
-8. Further Developments 
+1. [Setting up Local Environment](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#1-setting-up-the-local-environment)
+2. [Files and Scripts](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#2-files-and-scripts)
+3. [Google Sheets and OSCHub](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#3-google-sheets-and-oschub)
+4. [Testing Sheets API](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#4-testing-sheets-api)
+5. [Google OAuth Login](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#5-google-oauth-login)
+6. [Adding a SuperUser](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#6-adding-a-superuser)
+7. [Attendance Calculation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#7-attendance-calculation)
+8. [Further Developments](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#8-further-developments) 
 
 
 Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club, the Maintainers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
@@ -307,7 +307,9 @@ For this project, we chose only Google auth login as our official university com
 
   Better refer [User Registration with Google OAuth and Django-AllAuth](https://www.section.io/engineering-education/django-google-oauth/) to know how we implemented this feature. 
 
-`Note: You will be required to manually add some configuration settings to the database rows for AllAuth and you will get errors if you don't comment out the files we did before to prevent any database errors. **Before making any changes to the database, please make sure to comment out the files that use the database tables.**`
+`Note: You will be required to manually add some configuration settings to the database rows for AllAuth and you will get errors if you don't comment out the files we did before to prevent any database errors.` 
+
+**`Before making any changes to the database, please make sure to comment out the files that use the database tables.`**
 
 And again to implement this feature you will need a google account. Everything is already mentioned in the above webpage link.
 
