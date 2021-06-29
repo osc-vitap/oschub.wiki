@@ -14,7 +14,7 @@ Welcome to the Developer Manual of the OSCHub.
 5. [Google OAuth Login](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#5-google-oauth-login)
 6. [Adding a SuperUser](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#6-adding-a-superuser)
 7. [Attendance Calculation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#7-attendance-calculation)
-8. [Testing Out Events](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#9-testing-out-events)
+8. [Testing Out Events](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#8-testing-out-events)
 9. [Further Developments](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#9-further-developments) 
 
 
