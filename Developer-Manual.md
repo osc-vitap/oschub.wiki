@@ -1,12 +1,10 @@
-# Developer Manual
-
 Welcome to the Developer Manual of the OSCHub.
 
-## Who must read this ?
+## Who is this manual for?
 - Developers
-- Technical Team of the Club
+- Technical Team of the Community
 
-## What are the topics covered ?
+## What are the topics that are covered?
 1. [Setting up Local Environment](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#1-setting-up-the-local-environment)
 2. [Files and Scripts](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#2-files-and-scripts)
 3. [Google Sheets and OSCHub](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#3-google-sheets-and-oschub)
@@ -18,28 +16,31 @@ Welcome to the Developer Manual of the OSCHub.
 9. [Further Developments](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#9-further-developments) 
 
 
-Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club, the Maintainers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
+Follow the Developer manual in order to develop the project on your own, and recommend that you contact the Tech Leads of the Club, or the Maintainers of the project when you need assistance. \
+The manual acts as reference material, and as such, please ensure that you go through the manual before attempting to contact the maintainers. 
 
-Please enjoy developing this project further!
 
-***
+Enjoy developing this project further!
 
 ## 1. Setting up the Local Environment
 
-Before you work on developing this project, we would like to help you out with setting up the Local Environment so that you can run the project with ease.
+In order to work on developing this project, you will be required to set up the Local Environment, for initial testing.
 
-Let us start with setting up your Local environment.
+Let us start by setting up your Local environment.
 
-- clone the project using `git clone https://github.com/Open-Source-Community-VIT-AP/oschub.git` command. 
+- Clone the project using `git clone https://github.com/Open-Source-Community-VIT-AP/oschub.git` command. 
 
-  If you face any issues, then please follow this [link](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) to know more about cloning git repositories. There is a good possibility that you don't have access to clone the project and in that case you might need to contact the Tech Leads of the club to give you access.
+  If you face any issues, then please follow this [link](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/cloning-a-repository) to know more about cloning git repositories. \
+There is a fair chance that you do not have access to clone the project, and in that case you might need to contact the Tech Leads of the club to grant you the necessary permissions.
 
 Once your cloning is successful, please navigate to the oschub folder.
 
-- Before going further, you will need a `.env` file (something like a developer key file) which can be obtained by requesting the maintainers, if you want to contribute to this project for **OSC-VITAP**. 
+- Before going further, you will need a `.env` file (containing the secrets of the application) which can be obtained by requesting the maintainers, if you wish to contribute to this project, for the Open Source Community at VIT AP. \
+You will not be requiring the `.env` file, if you are basing your project off this repository.
 
 
-  And if you want to develop this project for personal or other use then we suggest you to make an `.env` file by referring the [`.env.example`](https://github.com/Open-Source-Community-VIT-AP/oschub/blob/f8e4bddafaa4c987c430c4c35f800036e7b0eaf8/.env.example). You will need a Google Cloud Platform account, PostgreSQL database and a Google Account if you are making a environment key file on your own, further information about the `.env` file will be updated soon.
+  If you want to develop this project for personal or other use then we suggest you to make an `.env` file by referring the [`.env.example`](https://github.com/Open-Source-Community-VIT-AP/oschub/blob/f8e4bddafaa4c987c430c4c35f800036e7b0eaf8/.env.example). \
+You will need a Google Cloud Platform account, PostgreSQL database and a Google Account, if you are making a environment key file on your own, further information about the `.env` file will be updated soon.
 
 **Make sure that the file name is **`.env`**.**
 
@@ -47,9 +48,9 @@ Now we need to install dependencies or packages that are necessary to run this p
 
 ### Dependencies
 
-- To work on this project you will need python 3.x.x, and if you don’t have python installed on your personal computer then checkout the [python installation](https://realpython.com/installing-python/).
+- To work on this project you will need python 3, and if you don’t have python installed on your personal computer then checkout the [python installation](https://realpython.com/installing-python/).
 
-* Next, open your preferred terminal and navigate to the directory where your oschub project is located.
+* Next, open your preferred terminal and navigate to the directory where the oschub project is located.
 
   Following are some tips on navigating through files using your terminal. 
 
@@ -57,21 +58,25 @@ Now we need to install dependencies or packages that are necessary to run this p
   * Linux / Ubuntu users, please refer this [link](https://www.digitalocean.com/community/tutorials/basic-linux-navigation-and-file-management).
   * Windows users, please refer this [link](https://www.digitalcitizen.life/command-prompt-how-use-basic-commands/).
 
-* We suggest you to make a python virtual environment next, as it gets easy to manage the installed packages without affecting your global python environment. Follow [venv - Python Documentation](https://docs.python.org/3/library/venv.html) to set up your own virtual environment for this project. Once done with the setup, please make sure to **activate** your python virtual environment.
+* We suggest you to make a python virtual environment next, as it gets easy to manage the installed packages without affecting your global python environment. \
+Follow [venv - Python Documentation](https://docs.python.org/3/library/venv.html) to set up your own virtual environment for this project. \
+Once done with the setup, please make sure to **activate** your python virtual environment.
 
-* Now to install the packages run: `python -m pip install -r requirements.txt` this command on your terminal. 
+* Now to install the packages run the `python -m pip install -r requirements.txt` command on your terminal. 
 
   To know more about this process, you can refer: [Installing python packages using requirements.txt](https://pip.pypa.io/en/stable/user_guide/#requirements-files).
-
-  
 
   We are finally done with setting up the Dependencies. 
 
 ### Migrations
 
-Migrations are used to apply the changes we made on the [Django Models](https://docs.djangoproject.com/en/3.2/topics/db/models/) to the Database Schema. In simple terms, the database is not yet made or updated on your machine and without the Database you cannot proceed. So, to continue we need you to make or update the database. To know more about Migrations, checkout [Django Migrations](https://docs.djangoproject.com/en/3.2/topics/migrations/#module-django.db.migrations). 
+Migrations are used to apply the changes we made on the [Django Models](https://docs.djangoproject.com/en/3.2/topics/db/models/) to the Database Schema. \
+In simple terms, the database is not yet made or updated on your machine and without the Database you cannot proceed.
 
-Let’s get started with the Django Migration process…
+So, to continue we need you to make or update the database. \
+To know more about Migrations, checkout [Django Migrations](https://docs.djangoproject.com/en/3.2/topics/migrations/#module-django.db.migrations). 
+
+Let’s get started with the Django Migration process.
 
 - Comment out all the scripts that use this specific table. 
 
@@ -85,7 +90,7 @@ Let’s get started with the Django Migration process…
   >
   > **\oschub\eventreg\admin.py**
 
-- Now Run the following command on your terminal.
+- Now, run the following command on your terminal.
 
   >  ```shell
   > python manage.py migrate
@@ -93,7 +98,7 @@ Let’s get started with the Django Migration process…
   >
   > this command will create/update the database and converts the changes to Database Schema.
 
-- And, Run the following command to generate a Database file.
+- Next, run the following command to generate a Database file.
 
   > ```shell
   > python manage.py makemigrations
@@ -115,7 +120,7 @@ Let’s get started with the Django Migration process…
 
 
 
-Hurray, you have finished the boring part of the whole process. Now all you need to do is to make sure that everything is working fine and to do so, you need to run the server on your local machine. 
+Now, all you need to do is to make sure that everything is working fine and in order to do so, you need to run the server on your local machine.
 
 Try opening the server on a browser to view the project. We will fill you in on more details in the following section.
 
@@ -136,7 +141,8 @@ Running the server is really easy and a straightforward task.
 
   If you face any error output then either you messed up some step before or it might be due to some other issue.
 
-  The proper fix for the error could be possible if you provide the log (you can also copy paste the error from your terminal). So, feel free to create an **Issue** in the repository (Know more about creating Issues in Github: [Mastering Issues - GitHub Guides](https://guides.github.com/features/issues/). 
+  The proper fix for the error could be possible if you provide the log (you can also copy paste the error from your terminal). \
+So, feel free to create an **Issue** in the repository (Know more about creating Issues in Github: [Mastering Issues - GitHub Guides](https://guides.github.com/features/issues/)).
 
 - Executing this command will run a local server on your machine as host and you will be able to see a link on your terminal. The localhost URL will mostly look like this:
 
@@ -150,14 +156,16 @@ Running the server is really easy and a straightforward task.
 
 
 
-By the way, if you want to stop the server then press **`Ctrl + C`** and for Mac users it should be **`Cmd + C`**.
+By the way, if you wish to stop the server then press **`Ctrl + C`** and for Mac users it should be **`Cmd + C`**.
 
 
-Kudos mate, you are done with setup and now it’s your turn to start developing this project. Maybe you are thinking what next? Well, next is checking out the Admin Interface Panel and understanding how things work and why you need to know about this.
+Kudos mate, you are done with setup and now it’s your turn to start developing this project. \
+Well, next up is checking out the Admin Interface Panel, and understanding how things work.
 
 ### Access Management
 
-We have a server, data and some database in our hands but we now definitely need a place to manage all these things. And Django provides you with the Django Admin Interface panel to access and manage the databases. 
+We have a server, data and a database in our hands but, we now definitely need a place to manage all these things. \
+Django provides you with the Django Admin Interface panel to access and manage the database.
 
 Checkout Admin Manual page to know more.
 
@@ -169,7 +177,8 @@ Checkout Admin Manual page to know more.
 
   This section is included to let you know about the purpose of the files present in the project directory.
 
-  The main directory of the project is the folder "`oschub`" which contains about 12 or more files and folders. So whenever we mention "the main project directory", then it means we are talking about this `oschub` folder.
+  The main directory of the project is the folder "`oschub`" which contains about 12 or more files and folders. \
+So whenever we mention "the main project directory", it means we are referring to the `oschub` folder.
 
   Our main project directory contains these files and folders as per the latest version of the project.
 
