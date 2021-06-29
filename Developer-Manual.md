@@ -255,8 +255,8 @@ We hope that this section was enough to let you understand the file directories 
 ## 3. Google Sheets and OSCHub
 
 - ### Why does OSCHub work with Google Sheets?
-  As the club generally works with Google Sheets as it's record keeping mechanism, we did not wish to alter the general practice and instead just made it easier for the Organizers to work with Google Sheets more efficiently. \
-  Keeping this in mind, we now send the stored data in the database to Google Sheets, and this is done on the single click of a button. \  
+  As the club generally works with Google Sheets as it's record keeping mechanism, we did not wish to alter the general practice and instead just made it easier for the Organizers to work with Google Sheets more efficiently.\
+  Keeping this in mind, we now send the stored data in the database to Google Sheets, and this is done on the single click of a button.  
   This way, the organizers need not worry about manually entering data.
 
 - ### How did we achieve this?
@@ -318,7 +318,7 @@ Don't worry, we do have some comments to let you understand the purpose of the c
 ## 5. Google OAuth Login
 
 This section covers all about the login feature offered by OSCHub. \
-As mentioned before, we didn't want the user to go through the hassle of making a new login account, and keeping a track of the account. \
+As mentioned before, we didn't want the user to go through the hassle of making a new login account, and keeping a track of the account.
 
 So, we made OSCHub in such a way that you can login with your university email-id and that makes validation easier too. 
 
@@ -354,9 +354,10 @@ You can relate a SuperUser account to an Administrative account. This account is
 
   As introduced previously, Django provides you with its own Admin Interface.\
 The Django admin panel is a page where only developers and admins who have access to the server can login and manage data. \
-Firstly, you need to make a super account to access the Panel and once you are done with that, you will be able to log into it. \
-The home page of the Django Admin Interface consists of all the databases and it's CRUD operations. \
-Apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
+Firstly, you need to make a super account to access the Panel and once you are done with that, you will be able to log into it.
+
+  The home page of the Django Admin Interface consists of all the databases and it's CRUD operations. \
+  Apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
 
 - ### Creating a new staff account
 
@@ -408,14 +409,14 @@ With this, you must have successfully created a superuser account for the projec
   One of the main motives of OSCHub, was to make form filling and attendance calculation easy. \
   OSCHub allows for the club organisers to relax and calculates the attendance data for every student, based on the events that he/she has attended.
 
-- ### How is Attendance Calculated ?
+- ### How is the Attendance calculated?
   As of right now, the attendance is calculated simply based on the number of events that the student has attended.\
   This calculation can definitely be improved by adding in weightage for particular events, and determining as to whether or not the student has completed the minimum credits required for the club activities.
 
   For now, OSCHub will remember the events you had registered and attended from now on and you can view your attendance status by checking out the profile page on dashboard. More about this can also be found in `Attendance and other details` section in  `User Manual`.
 
-- ### How do we know if you had attended an Event or not ?
-  As soon as a new Event is made, a student can register for the event. \
+- ### How do we know of whether or not a student has attended an event?
+  As soon as a new Event is made, a student can register for the event.
   
   Once the registered event starts, you will be able to notice an option to `check-in` and to let us know that you have attended the event, you need to press the check-in button once then the user data will be stored in the database, and furthermore will be sent to the google spreadsheets when the event is over.
 
@@ -424,7 +425,8 @@ With this, you must have successfully created a superuser account for the projec
 ## 8. Testing Out Events
 
 - ### Test the working of the Event Registration and Check-in
-  Try creating a new Event and Speaker in database, more about creating a new Event, a new Speaker and Handling the data with Google Sheets API are present in Admin Manual. For any queries feel free to create an issue in this repository or ask in our official [Discord Server](https://discord.gg/acdgYVN6).
+  Try creating a new Event and Speaker in database, more about creating a new Event, a new Speaker and Handling the data with Google Sheets API are present in Admin Manual. \
+For any queries feel free to create an issue in this repository or ask in our official [Discord Server](https://discord.gg/acdgYVN6).
 
 ***
 
