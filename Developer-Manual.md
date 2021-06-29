@@ -2,11 +2,23 @@
 
 Welcome to the Developer Manual of the OSCHub.
 
+## Who must read this ?
+- Developers
+- Technical Team of the Club
+
+## What are the topics covered ?
+1. Setting up Local Environment
+2. Files and Scripts
+3. Google Sheets and OSCHUB
+4. Population Test
+5. Further Developments 
+
+
 Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club, the Maintainers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
 
 Please enjoy developing this project further!
 
-## Setting up the Local Environment
+## 1. Setting up the Local Environment
 
 Before you work on developing this project, we would like to help you out with setting up the Local Environment so that you can run the project with ease.
 
