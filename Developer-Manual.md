@@ -14,7 +14,8 @@ Welcome to the Developer Manual of the OSCHub.
 5. [Google OAuth Login](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#5-google-oauth-login)
 6. [Adding a SuperUser](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#6-adding-a-superuser)
 7. [Attendance Calculation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#7-attendance-calculation)
-8. [Further Developments](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#8-further-developments) 
+8. [Testing Out Events](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#9-testing-out-events)
+9. [Further Developments](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Developer-Manual#9-further-developments) 
 
 
 Follow the Developer manual to start developing the project on your own and feel free to contact the Tech Leads of the Club, the Maintainers of the project when needed. This manual might not be able to cover all the topics, so we managed to cover as much topic as we could to support you. 
@@ -389,7 +390,14 @@ For related queries to attendance, contact us in discord or by email.
 
 ***
 
-## 8. Further Developments 
+## 8. Testing Out Events
+
+- ### Test the working of the Event Registration and Check-in
+  Try creating a new Event and Speaker in database, more about creating a new Event, a new Speaker and Handling the data with Google Sheets API are present in Admin Manual. For any queries feel free to create an issue in this repository or ask in our official [Discord Server](https://discord.gg/acdgYVN6).
+
+***
+
+## 9. Further Developments 
 
 - ### What more can we include to this project ?
   Presently, this project requires some optimizations and tweaks. But there is more room for new features and the possibility of finding a bug may not be zero, so you are always welcomed to give your ideas and opinions so that we can improve this project further.
