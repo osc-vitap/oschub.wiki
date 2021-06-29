@@ -208,7 +208,9 @@ So whenever we mention "the main project directory", it means we are referring t
   You might not have the "`.env`" file as it is only available to the maintainers and the technical team of the Open Source Community club of VIT-AP. But you can create your own `.env` file by going through `.env.example` file and if you are a member of our campus then you can also request us the latest `.env` file and depending on your request we will help you out with what we can do.
 
 
-  >  **`.env.example`**: This is a template file that contains the sample data that is present in the original .env file. The `.env` file contains the developer environment variables such as username and password for google auth account, exclusive configuration settings for Django including the developer key and some other hosting settings.
+  >  **`.env.example`**: This is a template file that contains the sample data that is present in the original .env file.
+  >
+  > The `.env` file contains the developer environment variables such as username and password for google auth account, exclusive configuration settings for Django including the developer key and some other hosting settings.
   >
   >  **`.github`**: A folder created by git and contains the Issue Templates. You won't be tampering this file in the future as it's development is restricted to the maintainers of the repository.
   >
@@ -252,76 +254,91 @@ We hope that this section was enough to let you understand the file directories 
 
 ## 3. Google Sheets and OSCHub
 
-- ### Why OSCHub uses Google Sheets ?
-  The club usually keeps a record of events and other details such as attendance in a Google Sheet as it lets the club to handle and circulate data easily. Keeping this in mind, we tried to send the stored data in the database to the Google Sheets and all this in a single click of a button so that the club admins need not worry about manually entering data.
+- ### Why does OSCHub work with Google Sheets?
+  As the club generally works with Google Sheets as it's record keeping mechanism, we did not wish to alter the general practice and instead just made it easier for the Organizers to work with Google Sheets more efficiently. \
+  Keeping this in mind, we now send the stored data in the database to Google Sheets, and this is done on the single click of a button. \  
+  This way, the organizers need not worry about manually entering data.
 
-- ### How did we achieve this ?
-  We used [**gspread package**](https://pypi.org/project/gspread/) to handle the Google Sheets API requests. The event-user registration data is present in the database of this project and the **`SheetMe.py`** script contains method to process data, find out which events are over and it gets the data of those events from the database and finally sends a batch upload request using gspread and shares the data to the email IDs present in the `mail-list` database.
+- ### How did we achieve this?
+  We used the [**gspread package**](https://pypi.org/project/gspread/) to handle the Google Sheets API requests. \
+  The event-user registration data is present in the database of this project and the **`SheetMe.py`** script contains the method to process the data, find out which events are over and retrieves the data of those events from the database. \
+Finally, it sends a batch upload request using gspread and shares the data to the email IDs present in the `mail-list` database.
 
-  The script doesn't make new google sheet for every new event instead it creates a sheet in a pre-defined spreadsheet and that sheet will be renamed to the event name so that the admins can identify the updated data and know that this sheet contains the data of event `x`.
+  The script doesn't make a new google sheet for every new event. Instead, it creates another sheet in a pre-defined spreadsheet, which will be renamed to the event name so that the admins can identify the updated data and know that this particular sheet contains the data of event `x`.
 
-  There is more room of updates and improvements such as sorting out the sheets and adding more fetaures to it will make this project more efficient and user-friendly.
+  There is a lot more room for updates and improvements such as sorting out the sheets, documentation updates, and unit testing. \
+We encourage you to contribute to the repository with what you think might be a good addition. \
+Keep in mind, that the feature needs to be approved by the maintainers, however.
 
 - ### How did we learn to use Google Sheets API ?
-  Nope we didn't cram a book 😂, we almost read the whole [official documentation of GSheets API](https://developers.google.com/sheets/api).
+  Nope, we didn't cram a book 😂, instead we read the [official documentation of GSheets API](https://developers.google.com/sheets/api).
 
 - ### Why are we using Gspread package instead of the Offcial GSheets API by Google ?
-  The first stages of development included the use of Gsheets API and the script was working fine. But we were unable to figure out a way to reduce the number of requests that is being sent, and as the data present in the database might be more than 1000 we cannot afford to send 1000 requests to upload each row. 
+  The initial stages of development utilized the Gsheets API, however, the data that was being sent was being done record by record, and we were pulling in quite a number of requests being sent. \
+This grew out to be quite expensive, as the Google Sheets API accepts only a limited number of requests that can be sent per project and time.
 
-  Google Sheets API accepts only a limited number of requests that can be sent per project and time.
-
-  So, we found the perfect alternative and it was Gspread package. The package includes a method that lets the script to send batch update that may contain more rows but altogether the total request will be considered as 1.
+  So, we found the perfect alternative and it was Gspread package. \
+The package includes a method that lets the script to send batch update that may contain more rows but altogether the total request will be considered as 1.
 
 - ### What should you know before you work on Google Sheets API integration of OSCHub ?
-  Even though we are using Gspread package, we are indirectly using the official GSheets API and to use the API we must configure an account and other things. To know more simply refer the `prerequisites section` of this [webpage](https://developers.google.com/sheets/api/quickstart/python)
+  Even though we are using Gspread package, we are indirectly using the official GSheets API and to use the API we must configure an account and other things. \
+ To know more simply refer the `prerequisites section` of this [webpage](https://developers.google.com/sheets/api/quickstart/python)
 
-And if you need further details on this then checkout the official documentation of **Gspread** and **GSheets API**.
+In the case that you need further details on this then checkout the official documentation of **Gspread** and **GSheets API**.
 
-Feel free to checkout the `SheetMe.py` script to know how we implemented the backend. Don't worry, we do have some comments to let you understand the purpose of the code.
+Feel free to checkout the `SheetMe.py` script to know how we implemented the backend. \
+Don't worry, we do have some comments to let you understand the purpose of the code.
 
 
 ***
 
 ## 4. Testing Sheets API
 
-- ### What is this section about ?
-  Even though we have all the features, we cannot simply deploy it for production level as every software needs to be tested several times to figure out bugs so that the user experiencing the service will not face any issues. To test this project we required to have a large user and event data to test the efficiency of the database and also to test the Google Sheets integration.
+- ### What is this section about?
+  Even though we have all the features, we cannot simply deploy it for production level as every software needs to be tested several times to debug the application. \
+ To test this project we were required to have a large user base and enough event data to test the efficiency of the database, and also to test the Google Sheets integration.
 
-- ### How did we manage to do the bug removal for the backend part ?
+- ### How did we manage to debug the backend part ?
   Well, we created a script to add tons of fake data to the database.
 
-  It was only possible with the help of the [Faker Package](https://pypi.org/project/Faker/). We wrote a script to create realistic fake user data including our campus registration number and email IDs.
+  It was only possible with the help of the [Faker Package](https://pypi.org/project/Faker/). \
+  We wrote a script to create realistic fake user data including our campus registration number and email IDs.
 
   You can know more about the implementation by referring the `PopulateMe.py` script.
 
-  The script works by adding the inputted number (eg: 1000 or more) of user data to the events that are not over yet. So to test the Database with this script, you need to first create one or more events that are set as ongoing and you need to run this script to add fake user data.
+  The script works by adding the inputted number (eg: 1000 or more) of user data to the events that are not over yet. \
+  In order to test the Database with this script, you need to first create one or more events that are set as ongoing and you need to run this script to add fake user data.
 
   `Note: This script takes nearly 2 mins to 5 mins to generate 5000 rows of fake user data.`
 
 - ### What do we need to improve here?
-  The current version of `PopulateMe.py` only supports generating fake user data such as name, email, reg id, attendance. We need the script to also generate fake events and speakers. But nonetheless, the script doesn't need any immediate development.
-
-***
+  The current version of `PopulateMe.py` only supports generating fake user data such as name, email, reg id, attendance. \
+  We need the script to also generate fake events and speakers. However, the script doesn't need any immediate development on this issue.
 
 ## 5. Google OAuth Login
 
-This section covers all about the login feature offered by OSCHub. As mentioned before, we didn't want you to go through the hassle of making a new login account and remembering the password and besides it will be hard for us to validate your account that way.
+This section covers all about the login feature offered by OSCHub. \
+As mentioned before, we didn't want the user to go through the hassle of making a new login account, and keeping a track of the account. \
 
 So, we made OSCHub in such a way that you can login with your university email-id and that makes validation easier too. 
 
-It is not impossible to write a new django application to handle the Google OAuth login but to save time and to support open source codes, we used a package that lets you add OAuth feature to your Django project. It also supports numerous exisiting accounts such as Google, Facebook, Github, etc...
+It is not impossible to write a new Django application to handle the Google OAuth login but to save time, we utilized a package that lets you add OAuth features to your Django project. \
+It also supports numerous exisiting accounts such as Google, Facebook, Github, et cetera.
+
 For this project, we chose only Google auth login as our official university communications are done using Gmail.
 
 - ### Implementation of Google OAuth
-  To integrate OAuth features, we used [django-allauth](https://django-allauth.readthedocs.io/en/latest/installation.html) package. It is simply a django application, but before using it we required to configure some settings to support the Google Auth Login.
+  To integrate OAuth features, we used [django-allauth](https://django-allauth.readthedocs.io/en/latest/installation.html) package. \
+  It is a simple Django third-party application, but before using it, we are required to configure some settings to support the Google Auth Login.
 
-  Better refer [User Registration with Google OAuth and Django-AllAuth](https://www.section.io/engineering-education/django-google-oauth/) to know how we implemented this feature. 
+  Refer [User Registration with Google OAuth and Django-AllAuth](https://www.section.io/engineering-education/django-google-oauth/) to know how we implemented this feature. 
 
 `Note: You will be required to manually add some configuration settings to the database rows for AllAuth and you will get errors if you don't comment out the files we did before to prevent any database errors.` 
 
 **`Before making any changes to the database, please make sure to comment out the files that use the database tables.`**
 
-And again to implement this feature you will need a google account. Everything is already mentioned in the above webpage link.
+To implement this feature you will need a google account. \
+Everything is already mentioned in the above webpage link.
 
 ***
 
@@ -330,17 +347,22 @@ And again to implement this feature you will need a google account. Everything i
 `Note: This topic has been already covered in Admin Manual.`
 
 - ### Who is a superuser ?
-  A superuser account is an account which gives the account holder the power to modify and view the database and more. You can relate a SuperUser account to an Administrative account. This account is used by admin and staff to handle the site and databases and also developers are given superuser accounts to test a new feature that requires them to handle database and backend stuff.
+  A superuser account is an account which gives the account holder the power to modify and view the database and more. \
+You can relate a SuperUser account to an Administrative account. This account is used by admin and staff to handle the site and databases, developers are given superuser accounts to test out new features which would require them to handle the database and backend.
 
 - ### Why do we need a superuser account ?
 
-  As introduced previously, Django provides you with its own Admin Interface. Django admin panel is a page where only developers and admins who have access to the server can login and manage data. Firstly, you need to make a super account to access the Panel and once you are done with that, you will be able to login. The home page of the Django Admin Interface consists of all the databases and some basic operations like Create, Update, Delete for  every database present there. And apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
+  As introduced previously, Django provides you with its own Admin Interface.\
+The Django admin panel is a page where only developers and admins who have access to the server can login and manage data. \
+Firstly, you need to make a super account to access the Panel and once you are done with that, you will be able to log into it. \
+The home page of the Django Admin Interface consists of all the databases and it's CRUD operations. \
+Apart from that, you can even customize the Admin Interface. To know more about customizing Django Admin Interface [click here](https://docs.djangoproject.com/en/3.2/ref/contrib/admin/).
 
 - ### Creating a new staff account
 
   To setup a new Super User account or Staff account, you need to follow the steps given below:
 
-  Creating a New Super user account means the new superuser account data will be added to the database and you cannot update the table when the backend scripts needs access to the database files. 
+  Creating a New Super user account would mean that the new superuser account data will be added to the database and you cannot update the table when the backend script requires access to the database files. 
 
   So, we need to comment and uncomment files again like we did for migration.
 
@@ -356,7 +378,7 @@ And again to implement this feature you will need a google account. Everything i
     >
     > **\oschub\eventreg\admin.py**
 
-  - Now Run the following command on your terminal.
+  - Now, run the following command on your terminal.
 
     >  ```shell
     > python manage.py createsuperuser
@@ -376,26 +398,26 @@ And again to implement this feature you will need a google account. Everything i
     >
     > **\oschub\eventreg\admin.py**
 
-With this you must have successfully created a superuser account for the project.
+With this, you must have successfully created a superuser account for the project.
 
 ***
 
 ## 7. Attendance Calculation
 
-- ### OSCHub needs to calculate student attendance for an Event ?
-  One of the main motives of OSCHub is to make form filling and attendance calculation easy and as a club it won't be a great idea to circulate the Google Forms again and again. So, OSCHub will let the club organisers relax and calculates attendance data on its own. Apparently this feature will be really helpful but sadly it is not yet implemented atleast it is not fully functional for now.
+- ### OSCHub can calculate the Student Attendance
+  One of the main motives of OSCHub, was to make form filling and attendance calculation easy. \
+  OSCHub allows for the club organisers to relax and calculates the attendance data for every student, based on the events that he/she has attended.
 
 - ### How is Attendance Calculated ?
-  The attendance calculation depends on the type of Event and whether you attended the event or not. As the club conducts various events from webinars, hackathons, ideathons and more.. every event will be allotted some amount of credits and if you are present for that event and have completed any task if required then you will be given the credits for that attended event. But in the end the amount of credits allotted to the events might vary time to time, so as a club member it will be efficient for you to attend as many events as you can.
+  As of right now, the attendance is calculated simply based on the number of events that the student has attended.\
+  This calculation can definitely be improved by adding in weightage for particular events, and determining as to whether or not the student has completed the minimum credits required for the club activities.
 
   For now, OSCHub will remember the events you had registered and attended from now on and you can view your attendance status by checking out the profile page on dashboard. More about this can also be found in `Attendance and other details` section in  `User Manual`.
 
 - ### How do we know if you had attended an Event or not ?
-  As soon as a new Event is made, you can register for the event and also look up the details such as start time, date, speaker and more...
-
-  Once the registered event starts, you will be able to notice an option to `check-in` and to let us know that you have attended the event, you need to press the check-in button once then the user data will be stored in the database and further will be sent to the google spreadsheets when the event is over.
-
-For related queries to attendance, contact us in discord or by email.
+  As soon as a new Event is made, a student can register for the event. \
+  
+  Once the registered event starts, you will be able to notice an option to `check-in` and to let us know that you have attended the event, you need to press the check-in button once then the user data will be stored in the database, and furthermore will be sent to the google spreadsheets when the event is over.
 
 ***
 
@@ -411,7 +433,8 @@ For related queries to attendance, contact us in discord or by email.
 - ### What more can we include to this project ?
   Presently, this project requires some optimizations and tweaks. But there is more room for new features and the possibility of finding a bug may not be zero, so you are always welcomed to give your ideas and opinions so that we can improve this project further.
 
-## Wondering what next ?
-We will recommend you to read all the documentation manuals available, so you understand the concept and features of this project, which is necessary to understand before developing this project.
+## What next?
+We recommend that you read all of the documentation manuals available, so you understand the concept and the features that are provided by this project.
+This would be helpful in determining what the exact issue is, during the development of this project.
 
-And hey, thank you for reading until the end of the Developer Manual.
+And hey, thank you for reading until the end of the Developer Manual!
