@@ -393,3 +393,8 @@ For related queries to attendance, contact us in discord or by email.
 
 - ### What more can we include to this project ?
   Presently, this project requires some optimizations and tweaks. But there is more room for new features and the possibility of finding a bug may not be zero, so you are always welcomed to give your ideas and opinions so that we can improve this project further.
+
+## Wondering what next ?
+We will recommend you to read all the documentation manuals available, so you understand the concept and features of this project, which is necessary to understand before developing this project.
+
+And hey, thank you for reading until the end of the Developer Manual.
