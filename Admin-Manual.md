@@ -80,7 +80,7 @@ This manual is focused to provide basic information to the club admins who will 
 
  - ### Creating an Event
 
-    Creating an Event is important to know, escpecially if you are organising an event. What does it mean? well in short, adding a new Event row to the Event table present in our database.
+    Creating an Event is important to know, especially if you are organizing an event. What does it mean? well in short, adding a new Event row to the Event table present in our database.
     
     Follow the steps below to create an Event without any errors:
 
@@ -108,7 +108,7 @@ This manual is focused to provide basic information to the club admins who will 
       >
       > `Event reg end time`: The time after which registration is blocked.
       >
-      > `Event speaker`: The speaker deatils for this event.
+      > `Event speaker`: The speaker details for this event.
       >
       > `Event url`: The url link of the event livestream video or the webpage link.
       >
@@ -158,13 +158,13 @@ This manual is focused to provide basic information to the club admins who will 
 
     - [ ] After filling up the details, click on `SAVE` and it will be saved as a new Speaker.
 
-  Thats all, now automatically the Speakers section will display the latest speaker with other previous speakers.
+  That's all, now automatically the Speakers section will display the latest speaker with other previous speakers.
 
 ***
 
 ## 4. Handling Attendance with Google Sheets
 
-  We have integrated the feature of sending the latest event-user data to the Google Spreadsheets directly to reduce the workload of the event organisers. Please read the following section carefully as people might often make mistake when updating the data.
+  We have integrated the feature of sending the latest event-user data to the Google Spreadsheets directly to reduce the workload of the event organizers. Please read the following section carefully as people might often make mistake when updating the data.
 
 - ### Updating Attendance to Google Sheets
 
@@ -176,7 +176,7 @@ This manual is focused to provide basic information to the club admins who will 
 
   Before you send the data to the Google sheet, you need to add all the club member's email IDs to the `Mail lists` database table under `Accounts` section so that the file will be shared with all the other event managers but this can also be done manually by sharing the files to the people by giving them access to the file by email or public link. 
 
-  But atleast one Email-ID should be there in the `mail_list` table under `Accounts` section, otherwise the file will not be created unless some Email-ID is given as input. If the table is not empty, then no issues will occur and you can add a new Email-id to share the file with someone else and all the Email-Ids will get a mail from Oscbot that oschub is trying to share a spreadsheet with you. Sometimes the mail can be found in `Spam` section, so ask the other registered organisers to check their Email or better will be to check the Google Drive.
+  But at least one Email-ID should be there in the `mail_list` table under `Accounts` section, otherwise the file will not be created unless some Email-ID is given as input. If the table is not empty, then no issues will occur and you can add a new Email-id to share the file with someone else and all the Email-Ids will get a mail from Oscbot that oschub is trying to share a spreadsheet with you. Sometimes the mail can be found in `Spam` section, so ask the other registered organizers to check their Email or better will be to check the Google Drive.
 
   ```txt
   Note: 
