@@ -76,7 +76,7 @@ This manual is focused to provide basic information to the club admins who will 
 
  ## 2. Event Creation
  
-  The data added here will be displayed on the Speakers section under Dashboard.
+  The data added here will be displayed on the Events section under Dashboard.
 
  - ### Creating an Event
 
