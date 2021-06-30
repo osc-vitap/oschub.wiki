@@ -4,11 +4,11 @@ Welcome to the User Manual, this document will provide you with sufficient infor
 
 
 ## Covered Topics:
-1. Logging in to OSCHUB
-2. Register an Event
-3. Attend an Event
-4. Attendance and other details
-5. User Feedback
+1. [Logging in to OSCHUB](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/User-Manual#1-logging-in-to-oschub)
+2. [Register an Event](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/User-Manual#2-register-an-event)
+3. [Attend an Event](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/User-Manual#3-attend-an-event)
+4. [Attendance and other details](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/User-Manual#4-attendance-and-other-details)
+5. [User Feedback](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/User-Manual#5-user-feedback)
 
 ***
 
