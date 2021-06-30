@@ -5,10 +5,10 @@ This manual is mainly useful for:
 - Club Members
 
 ## What are the topics covered ?
-1. Creating a Staff or Superuser account
-2. Event Creation
-3. Speaker Creation
-4. Handling Attendance with Google Sheets
+1. [Creating a Staff or Superuser account](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#1-setting-up-a-superuser)
+2. [Event Creation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#2-event-creation)
+3. [Speaker Creation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#3-speaker-creation)
+4. [Handling Attendance with Google Sheets](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#4-handling-attendance-with-google-sheets)
 
 This manual is focused to provide basic information to the club admins who will be handling the backend and we tried our best to cover the possible issues and how to fix it. 
 
@@ -118,14 +118,12 @@ This manual is focused to provide basic information to the club admins who will 
 
     - [ ] After filling up the details, click on `SAVE` and it will be saved as a new event.
 
-    **`Note:`**
-
-    **` The registration for the event will automatically close on the given date and time (event-reg-end-time and event-reg-end-date).`**
-    
-    **`The event will automatically start as soon as the (event-date and event-start-time) arrives.`**
-    
-    **`The event will automatically end itself on the same day when the event started and at the given time (event-end-time).`**
-
+    ```shell
+    Note:
+    1. The registration for the event will automatically close on the given date and time (event-reg-end-time and event-reg-end-date).
+    2. The event will automatically start as soon as the (event-date and event-start-time) arrives.
+    3. The event will automatically end itself on the same day when the event started and at the given time (event-end-time).
+    ```
     So to extend any date or time, change it in the database by using the `EDIT` option.
 
     Also remember that the spreadsheet can be only updated once as soon as the event gets over and it is not an automated process, so you might need to press the `UPDATE SHEET` button on the top navigation bar to update the attendance to the spreadsheet.
@@ -180,7 +178,14 @@ This manual is focused to provide basic information to the club admins who will 
 
   But atleast one Email-ID should be there in the `mail_list` table under `Accounts` section, otherwise the file will not be created unless some Email-ID is given as input. If the table is not empty, then no issues will occur and you can add a new Email-id to share the file with someone else and all the Email-Ids will get a mail from Oscbot that oschub is trying to share a spreadsheet with you. Sometimes the mail can be found in `Spam` section, so ask the other registered organisers to check their Email or better will be to check the Google Drive.
 
-  **`Note: The first Email-ID is considered as the head account and the first Email-ID account will get the owner access of the Google Spreadsheet file and as a result the Google sheet will be sent to that person's account first and will be shared to other email-IDs and others will get editor roles. It is important to know on who has the ownership of the file, so that when the file needs to be deleted it should be deleted from the email-ID flagged as the Owner of the file. As there can be only one owner of a file. We were not able to do any fix for this issue, so please remember that the first entered Email-ID when the table was empty is considered to be the owner of the file.`**
+  ```txt
+  Note: 
+    The first Email-ID is considered as the head account and the first Email-ID account will get the owner access of the Google Spreadsheet file and as a 
+  result the Google sheet will be sent to that person's account first and will be shared to other email-IDs and others will get editor roles. It is 
+  important to know on who has the ownership of the file, so that when the file needs to be deleted it should be deleted from the email-ID flagged as the 
+  Owner of the file. As there can be only one owner of a file. We were not able to do any fix for this issue, so please remember that the first entered 
+  Email-ID when the table was empty is considered to be the owner of the file.
+  ```
 
 - ### Data filtering and Spreadsheet
 
