@@ -8,14 +8,14 @@ This manual is mainly useful for:
 3. [Speaker Creation](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#3-speaker-creation)
 4. [Handling Attendance with Google Sheets](https://github.com/Open-Source-Community-VIT-AP/oschub/wiki/Admin-Manual#4-handling-attendance-with-google-sheets)
 
-This manual is focused to provide the basic information on Operating the Admin Panel of OSCHub, to the Organizers who will be handling Event Management. \
+This manual is focused to provide the basic information on Operating the Admin Panel of OSCHub, to the Organizers who will be handling Event Management.
 
 ## 1. Setting up a Superuser
 
 - ### Why do we need a Superuser Account?
 
   As introduced previously, Django provides you with its own Admin Interface. \
-  The Django Admin panel is a page where only the Developers and Admins who have access to the server can login and manage data. \
+  The Django Admin panel is a page where only the Developers and Admins who have access to the server can login and manage data.
 
   Firstly, you need to make a Superuser account in order to access the panel, and once you are done with that, you will be able to login. \
   The home page of the Django Admin Interface consists of all the Data Models and allows the Admin to perform basic CRUD operations for each of the Model present in it. \
@@ -183,9 +183,10 @@ This manual is focused to provide the basic information on Operating the Admin P
 
   Before you send the data to the Google sheet, you need to add all the club member's email IDs to the `Mail lists` database table under `Accounts` section, so, that the file will be shared with all the other event managers but this can also be done manually by sharing the files to the people by giving them access to the file by email or public link.
 
-  But at least one Email-ID should be there in the `mail_list` table under `Accounts` section, otherwise the file will not be created unless some Email-ID is given as input. \
+  But at least one Email-ID should be there in the `mail_list` table under `Accounts` section, otherwise the file will not be created unless some Email-ID is given as input.
 
-  If the table is not empty, then no issues will occur and you can add a new Email-id to share the file with someone else and all the Email-Ids will get a mail from OSCbot that OSChub is trying to share a spreadsheet with you. \
+  If the table is not empty, then no issues will occur and you can add a new Email-id to share the file with someone else and all the Email-Ids will get a mail from OSCbot that OSChub is trying to share a spreadsheet with you.
+
   Sometimes the mail can be found in `Spam` section, so ask the other registered organizers to check their Email or better will be to check the Google Drive.
 
   ```txt
@@ -199,6 +200,6 @@ This manual is focused to provide the basic information on Operating the Admin P
 
 - ### Data filtering and Spreadsheet
 
-  The way the script works is really simple, it looks for the completed events and checks whether a spreadsheet named `Events` was created before or not and according to that it either creates a new spreadsheet and adds all the completed event data or if the file is found then it checks for the name of the sheets and gets the already uploaded Event names. \
+  The way the script works is really simple, it looks for the completed events and checks whether a spreadsheet named `Events` was created before or not and according to that it either creates a new spreadsheet and adds all the completed event data or if the file is found then it checks for the name of the sheets and gets the already uploaded Event names.
 
   Finally, this data is compared and only the completed events which are not updated to the spreadsheet are sent to the spreadsheet as new sheets.
