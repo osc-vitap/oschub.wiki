@@ -36,17 +36,34 @@ Sometimes we developers don’t feel the need to keep the initial migration file
 Fix:
 
 - I would recommend to comment out all the scripts that use database to prevent errors.
-
 - Run `python manage.py migrate --fake`: Reset all the migrations of the Django's built-in apps like admin with the command
-
 - Run `python manage.py makemigrations <appname>`: Created migration file for the mentioned application name.
 
   
 
 ## Feedback form: SMTP Bad Credentials Error
 
-This error was recently discovered. As of now, the error is being fixed and this section will be updated soon.
+You get this error often for not checking the email-id and password of the bot or service account. So make sure that all the user details are correct.
+
+Fix:
+
+- Check the email-id and the password of the bot account.
+- Turn **ON** [`Allow Less Secure Apps`](https://myaccount.google.com/lesssecureapps) in OSCHub bot email, Google tends to Turn it Off automatically sometimes.
 
 ## Feedback form: SMTP Authentication Error
 
-This error has been fixed.
+This error can occur for various reasons. It was really hard to fix this one, but following are the options that might fix this issue. For more options, you can checkout this [link](https://www.digitalocean.com/community/questions/django-gmail-smtpauthenticationerror)
+
+Fix:
+
+- Turn **ON** [`Allow Less Secure Apps`](https://myaccount.google.com/lesssecureapps) in OSCHub bot email, Google tends to Turn it Off automatically sometimes.
+- Really I've got not clue on how this works, but the config variables in the settings.py should be in the following order.
+  ```python
+  EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+  EMAIL_USE_TLS = True
+  EMAIL_HOST = 'smtp.gmail.com'
+  EMAIL_HOST_USER = 'xxxx@gmail.com'
+  EMAIL_HOST_PASSWORD = 'xxxxxxxx'
+  EMAIL_PORT = 587
+  ```
+- Last but not least, [Unlocking DisplayCaptcha](https://accounts.google.com/DisplayUnlockCaptcha) solves the error, head over to the link and login with the bot account to enable the option.
