@@ -46,3 +46,7 @@ Fix:
 ## Feedback form: SMTP Bad Credentials Error
 
 This error was recently discovered. As of now, the error is being fixed and this section will be updated soon.
+
+## Feedback form: SMTP Authentication Error
+
+This error has been fixed.
